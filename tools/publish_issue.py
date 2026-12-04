@@ -136,7 +136,6 @@ CHROME_HEAD = """<!doctype html>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<div class="notice-strip" role="status"><b>Now in beta.</b> Full launch in December.</div>
 <header class="w masthead">
   <div class="mast-row">
     <p class="nameplate"><a href="/">The Maine Ledger</a></p>
