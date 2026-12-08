@@ -211,6 +211,12 @@ body > main.w{
 .sel-opt.is-active{background:#ece5d6}
 .sel-opt.is-all{font-style:italic;color:#3a362f}
 .sel-opt[aria-selected="true"]{color:#151311;font-weight:600}
+.sel-opt[aria-disabled="true"],
+.sel-opt[aria-disabled="true"].is-all{
+  color:rgba(21,19,17,.4);
+  cursor:default;
+}
+.sel-opt[aria-disabled="true"].is-active{background:transparent}
 .sel-opt[aria-selected="true"]::after{
   content:"";position:absolute;right:20px;top:50%;width:5px;height:10px;margin-top:-7px;
   border-right:1.5px solid #a33a22;border-bottom:1.5px solid #a33a22;transform:rotate(45deg);
@@ -754,12 +760,12 @@ body > main.w{
     this.list.addEventListener("mousedown", function (e) { e.preventDefault(); });
     this.list.addEventListener("click", function (e) {
       var li = e.target.closest(".sel-opt");
-      if (!li) return;
+      if (!li || li.getAttribute("aria-disabled") === "true") return;
       self.pick(Number(li.dataset.i));
     });
     this.list.addEventListener("mousemove", function (e) {
       var li = e.target.closest(".sel-opt");
-      if (li && Number(li.dataset.i) !== self.active) self.setActive(Number(li.dataset.i), false);
+      if (li && li.getAttribute("aria-disabled") !== "true" && Number(li.dataset.i) !== self.active) self.setActive(Number(li.dataset.i), false);
     });
   }
   Picker.prototype.setItems = function (items, value, placeholder, disabled) {
@@ -769,7 +775,7 @@ body > main.w{
     var base = this.list.id;
     items.forEach(function (it, i) {
       html += '<li class="sel-opt' + (it.all ? " is-all" : "") + '" role="option" id="' + base + "-" + i +
-        '" data-i="' + i + '" aria-selected="false">' + escapeHtml(it.label) + "</li>";
+        '" data-i="' + i + '" aria-selected="false"' + (it.disabled ? ' aria-disabled="true"' : "") + '">' + escapeHtml(it.label) + "</li>";
     });
     this.list.innerHTML = html;
     this.btn.disabled = !!disabled;
@@ -795,7 +801,22 @@ body > main.w{
     var idx = 0;
     var v = this.value;
     this.items.forEach(function (it, i) { if (it.value === v) idx = i; });
+    if (this.items[idx] && this.items[idx].disabled) idx = this.firstEnabled();
     this.setActive(idx, true);
+  };
+  Picker.prototype.isDisabled = function (i) { return !!(this.items[i] && this.items[i].disabled); };
+  Picker.prototype.firstEnabled = function () {
+    for (var i = 0; i < this.items.length; i++) if (!this.items[i].disabled) return i;
+    return -1;
+  };
+  Picker.prototype.lastEnabled = function () {
+    for (var i = this.items.length - 1; i >= 0; i--) if (!this.items[i].disabled) return i;
+    return -1;
+  };
+  Picker.prototype.stepEnabled = function (from, step) {
+    var n = this.items.length;
+    for (var i = from + step; i >= 0 && i < n; i += step) if (!this.items[i].disabled) return i;
+    return from >= 0 && !this.isDisabled(from) ? from : -1;
   };
   Picker.prototype.close = function () {
     if (!this.isOpen()) return;
@@ -819,7 +840,7 @@ body > main.w{
   };
   Picker.prototype.pick = function (i) {
     var it = this.items[i];
-    if (!it) return;
+    if (!it || it.disabled) return;
     this.close();
     this.btn.focus();
     this.setValue(it.value);
@@ -831,11 +852,11 @@ body > main.w{
       e.preventDefault();
       if (!open) { this.open(); return; }
       var step = k === "ArrowDown" ? 1 : -1;
-      this.setActive(Math.max(0, Math.min(n - 1, this.active + step)), true);
+      this.setActive(this.stepEnabled(this.active, step), true);
     } else if (k === "Home" || k === "End") {
       if (!open) return;
       e.preventDefault();
-      this.setActive(k === "Home" ? 0 : n - 1, true);
+      this.setActive(k === "Home" ? this.firstEnabled() : this.lastEnabled(), true);
     } else if (k === "Enter" || k === " ") {
       e.preventDefault();
       if (open && this.active >= 0) this.pick(this.active); else this.open();
@@ -852,7 +873,7 @@ body > main.w{
       for (var j = 1; j <= n; j++) {
         var c = (start + j) % n;
         if (t.length > 1) c = (j - 1) % n;
-        if (this.items[c].label.toLowerCase().indexOf(t) === 0) { this.setActive(c, true); break; }
+        if (!this.items[c].disabled && this.items[c].label.toLowerCase().indexOf(t) === 0) { this.setActive(c, true); break; }
       }
     }
   };
@@ -886,15 +907,26 @@ body > main.w{
     Picker.all.forEach(function (p) { if (!p.root.contains(e.target)) p.close(); });
   });
 
-  regionPicker.setItems(REGIONS.map(function (r) { return { value: r.slug, label: r.name }; }), "", "Choose a region", false);
+  function regionHasListings(region) {
+    return LISTINGS.some(function (it) { return it.region === region; });
+  }
+  function townHasListings(region, town) {
+    return LISTINGS.some(function (it) { return it.region === region && it.town === town; });
+  }
+
+  regionPicker.setItems(REGIONS.map(function (r) {
+    return { value: r.slug, label: r.name, disabled: !regionHasListings(r.slug) };
+  }), "", "Choose a region", false);
 
   function fillTowns(region, town) {
     if (!region) {
       townPicker.setItems([], "", "Choose a region first", true);
       return;
     }
-    var items = [{ value: "", label: "All towns", all: true }].concat(
-      regionBySlug[region].towns.map(function (t) { return { value: t.slug, label: t.name }; })
+    var items = [{ value: "", label: "All towns", all: true, disabled: !regionHasListings(region) }].concat(
+      regionBySlug[region].towns.map(function (t) {
+        return { value: t.slug, label: t.name, disabled: !townHasListings(region, t.slug) };
+      })
     );
     townPicker.setItems(items, town, "All towns", false);
   }
