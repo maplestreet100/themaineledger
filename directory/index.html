@@ -199,6 +199,7 @@ body > main.w{
   transition:opacity 220ms ease-out,transform 220ms ease-out,visibility 0s linear 220ms;
   scrollbar-width:thin;scrollbar-color:#c9c2b6 transparent;
 }
+#category-list{max-height:min(420px,70vh)}
 .sel.open .sel-list{opacity:1;visibility:visible;transform:none;transition:opacity 220ms ease-out,transform 220ms ease-out,visibility 0s}
 .sel-opt{
   position:relative;display:flex;align-items:center;min-height:46px;box-sizing:border-box;
@@ -365,7 +366,8 @@ body > main.w{
     { id: "real-estate", label: "Real estate" },
     { id: "home-services", label: "Home services" },
     { id: "food-drink", label: "Food & drink" },
-    { id: "money-legal", label: "Money & legal" }
+    { id: "money-legal", label: "Money & legal" },
+    { id: "shops-retail", label: "Shops & retail" }
   ];
 
   var REGIONS = [
@@ -771,6 +773,65 @@ body > main.w{
       "address": "190 Pleasant Street, Brunswick",
       "phone": "(207) 844-8053",
       "site": "https://reform-pt.com/"
+    },
+    {
+      "region": "midcoast",
+      "town": "brunswick",
+      "cat": "shops-retail",
+      "name": "Gulf of Maine Books",
+      "blurb": "Independent bookstore, open since 1979.",
+      "address": "134 Maine Street, Brunswick",
+      "phone": "(207) 729-5083"
+    },
+    {
+      "region": "midcoast",
+      "town": "brunswick",
+      "cat": "shops-retail",
+      "name": "Hatch on Maine",
+      "blurb": "Clothing and gift shop with handmade and locally made goods.",
+      "address": "128 Maine Street, Brunswick",
+      "phone": "(207) 373-0567",
+      "site": "https://www.hatchonmaine.com/"
+    },
+    {
+      "region": "midcoast",
+      "town": "brunswick",
+      "cat": "shops-retail",
+      "name": "Keith Field Goldsmith",
+      "blurb": "Fine jewelry store with handmade pieces and custom engagement rings.",
+      "address": "147 Maine Street, Brunswick",
+      "phone": "(207) 725-5141",
+      "site": "https://keithfieldgoldsmith.com/"
+    },
+    {
+      "region": "midcoast",
+      "town": "brunswick",
+      "cat": "shops-retail",
+      "name": "Morning Glory Natural Foods",
+      "blurb": "Family-owned natural foods store with local and organic foods.",
+      "address": "60 Maine Street, Brunswick",
+      "phone": "(207) 729-0546",
+      "site": "https://www.moglonf.com/"
+    },
+    {
+      "region": "midcoast",
+      "town": "brunswick",
+      "cat": "shops-retail",
+      "name": "PrintJet Printing and Marketing",
+      "blurb": "Locally owned print shop for copies, posters, banners and business cards.",
+      "address": "119 Bath Road, Brunswick",
+      "phone": "(207) 607-6089",
+      "site": "https://printjet.me/"
+    },
+    {
+      "region": "midcoast",
+      "town": "brunswick",
+      "cat": "shops-retail",
+      "name": "Slam Tilt Records + Games",
+      "blurb": "Record, retro video game and pinball shop.",
+      "address": "94 Maine Street, Basement, Brunswick",
+      "phone": "(207) 373-9373",
+      "site": "https://slamtiltmaine.com/"
     }
   ];
 
