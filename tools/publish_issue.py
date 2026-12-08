@@ -136,19 +136,18 @@ CHROME_HEAD = """<!doctype html>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header class="w masthead">
-  <div class="mast-row">
-    <p class="nameplate"><a href="/">The Maine Ledger</a></p>
+<header class="ed-mast">
+  <p class="ed-kicker">Archive</p>
+  <div class="ed-inkband">
+    <a href="/"><img src="/img/masthead-ink.png" width="1072" height="219" alt="The Maine Ledger"></a>
   </div>
-  <div class="edition">Brunswick Edition</div>
-  <div class="dateline"><span class="dl-date" id="today"></span></div>
 </header>
 <nav class="site-nav" aria-label="Site">
   <div class="w">
     <ul>
       <li><a href="/">Subscribe</a></li>
-      <li><a href="/archive/" aria-current="page">Archive</a></li>
       <li><a href="/about/">About</a></li>
+      <li><a href="/directory/">Business Directory</a></li>
     </ul>
   </div>
 </nav>
