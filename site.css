@@ -90,3 +90,14 @@ main{flex:1}
   .archive-list li{grid-template-columns:1fr;gap:4px;padding:12px 0}
   .issue-head h1{font-size:24px}
 }
+
+/* Ink banner masthead, shared by the site pages and matched to the directory header. */
+.ed-mast{text-align:center;background:#f6f2e8}
+.ed-kicker{margin:0;padding:28px 32px 18px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.3;color:#a33a22;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.ed-inkband{background:#1f1c18;padding:26px 32px 24px;text-align:center;border-bottom:3px solid #a33a22}
+.ed-inkband a{display:block;max-width:536px;margin:0 auto}
+.ed-inkband img{display:block;width:100%;max-width:536px;height:auto;border:0;margin:0 auto;background:#1f1c18}
+@media(max-width:620px){
+  .ed-kicker{padding-left:20px;padding-right:20px;letter-spacing:.45px;white-space:nowrap;font-size:11px}
+  .ed-inkband{padding-left:20px;padding-right:20px}
+}
