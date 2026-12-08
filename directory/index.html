@@ -156,7 +156,7 @@ body > main.w{
   border-top:1px solid #151311;border-bottom:1px solid #151311;
   position:relative;z-index:5;
 }
-@media(min-width:640px){.dir-filters{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){.dir-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sel{position:relative;min-width:0;z-index:1}
 .sel.open{z-index:20}
 .sel-label{
@@ -244,6 +244,37 @@ body > main.w{
 .meta a:hover,.meta a:focus-visible{color:#a33a22;box-shadow:inset 0 -1px 0 #a33a22}
 .card a:focus{outline:none}
 .card a:focus-visible{outline:1px solid #a33a22;outline-offset:2px}
+.featured{
+  display:grid;grid-template-columns:1fr;gap:18px;
+  margin:16px 0 8px;padding:16px;box-sizing:border-box;
+  background:#fbf8f1;border:1px solid #e4ddd0;
+}
+.featured-media{min-width:0}
+.featured-media img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border:1px solid #d9cfbf;box-sizing:border-box}
+.featured-body{min-width:0;overflow-wrap:break-word}
+.featured h3{margin:0 0 8px;font:600 24px/1.2 'Source Serif 4',Georgia,'Times New Roman',serif;letter-spacing:-.01em;color:#151311}
+.featured .pitch{margin:0 0 12px;color:#3a362f;font-size:17px;line-height:1.5}
+.featured .meta{margin:0 0 18px}
+.featured-btn{
+  display:inline-block;padding:10px 20px;border:1px solid #151311;background:#151311;color:#f7f2e8;
+  font:600 14px/1.2 'Source Serif 4',Georgia,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  transition:background-color 200ms ease-out,border-color 200ms ease-out,color 200ms ease-out;
+}
+.featured-btn:hover{background:#a33a22;border-color:#a33a22;color:#f7f2e8}
+.featured-btn:focus{outline:none}
+.featured-btn:focus-visible{outline:1px solid #a33a22;outline-offset:3px}
+@media(min-width:640px){
+  .featured{grid-template-columns:minmax(0,260px) 1fr;gap:28px;padding:20px;align-items:center;margin-top:18px}
+}
+@media(min-width:960px){
+  .featured{grid-template-columns:minmax(0,300px) 1fr;gap:36px;padding:24px}
+}
+.cat .featured + .cards .card{border-top:1px solid #e4ddd0}
+.cat .featured + .cards .card:first-child{border-top:1px solid #e4ddd0}
+@media(min-width:800px){
+  .cat .featured + .cards .card:nth-child(2){border-top:1px solid #e4ddd0}
+}
+
 .noscript{margin:18px 0;padding:12px 14px;background:#efebe3;color:#3a362f;font-style:italic;border-left:2px solid #151311}
 
 @media(max-width:620px){
@@ -252,7 +283,7 @@ body > main.w{
   .dir-head h1{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){
-  .sel-btn,.sel-chev,.sel-list,.sel.open .sel-list,.sel-opt,.card a,.meta a{transition:none}
+  .sel-btn,.sel-chev,.sel-list,.sel.open .sel-list,.sel-opt,.card a,.meta a,.featured-btn{transition:none}
   .sel-list{transform:none}
 }
 
@@ -296,6 +327,14 @@ body > main.w{
           <span class="sel-chev" aria-hidden="true"></span>
         </button>
         <ul class="sel-list" id="town-list" role="listbox" aria-labelledby="town-label" tabindex="-1"></ul>
+      </div>
+      <div class="sel" id="category-sel">
+        <span class="sel-label" id="category-label">Category</span>
+        <button type="button" class="sel-btn" id="category-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="category-list" aria-labelledby="category-label category-value" disabled>
+          <span class="sel-value is-placeholder" id="category-value">Choose a region first</span>
+          <span class="sel-chev" aria-hidden="true"></span>
+        </button>
+        <ul class="sel-list" id="category-list" role="listbox" aria-labelledby="category-label" tabindex="-1"></ul>
       </div>
     </div>
     <p class="dir-prompt" id="prompt">Choose a region to see listings.</p>
@@ -669,6 +708,13 @@ body > main.w{
       "cat": "health",
       "name": "Smart Wellness of Brunswick",
       "blurb": "Direct primary care and wellness services.",
+      "featured": true,
+      "image": "img/smart-wellness-katie.webp",
+      "imageAlt": "Katie Smart of Smart Wellness",
+      "imageWidth": 640,
+      "imageHeight": 800,
+      "pitch": "Direct primary care, plus IV therapy, sauna, red light therapy and massage",
+      "page": "../sponsors/smart-wellness/",
       "address": "12 Industrial Parkway, Brunswick",
       "phone": "(207) 373-7818",
       "href": "../sponsors/smart-wellness/"
@@ -886,13 +932,17 @@ body > main.w{
 
   var regionPicker = new Picker("region-sel", function (v) {
     if (applying) return;
-    writeHash(v, "");
+    writeHash(v, "", categoryPicker.value);
   });
   var townPicker = new Picker("town-sel", function (v) {
     if (applying) return;
-    writeHash(regionPicker.value, v);
+    writeHash(regionPicker.value, v, categoryPicker.value);
   });
-  Picker.all = [regionPicker, townPicker];
+  var categoryPicker = new Picker("category-sel", function (v) {
+    if (applying) return;
+    writeHash(regionPicker.value, townPicker.value, v);
+  });
+  Picker.all = [regionPicker, townPicker, categoryPicker];
 
   document.addEventListener("mousedown", function (e) {
     Picker.all.forEach(function (p) { if (!p.root.contains(e.target)) p.close(); });
@@ -912,6 +962,30 @@ body > main.w{
   }
   function townHasListings(region, town) {
     return LISTINGS.some(function (it) { return it.region === region && it.town === town; });
+  }
+  function inScope(it, region, town) {
+    return it.region === region && (!town || it.town === town);
+  }
+  function categoryHasListings(region, town, cat) {
+    return LISTINGS.some(function (it) { return inScope(it, region, town) && (!cat || it.cat === cat); });
+  }
+  function categoryLabel(cat) {
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === cat) return CATEGORIES[i].label;
+    return "";
+  }
+
+  function fillCategories(region, town, cat) {
+    if (!region) {
+      categoryPicker.setItems([], "", "Choose a region first", true);
+      return;
+    }
+    var items = [{ value: "", label: "All categories", all: true, disabled: !categoryHasListings(region, town, "") }].concat(
+      CATEGORIES.map(function (c) {
+        return { value: c.id, label: c.label, disabled: !categoryHasListings(region, town, c.id) };
+      })
+    );
+    if (cat && !categoryHasListings(region, town, cat)) cat = "";
+    categoryPicker.setItems(items, cat, "All categories", false);
   }
 
   regionPicker.setItems(REGIONS.map(function (r) {
@@ -935,16 +1009,21 @@ body > main.w{
     var params = new URLSearchParams((location.hash || "").replace(/^#/, ""));
     var region = (params.get("region") || "").toLowerCase();
     var town = (params.get("town") || "").toLowerCase();
-    if (!regionBySlug[region]) return { region: "", town: "" };
+    var cat = (params.get("category") || "").toLowerCase();
+    if (!regionBySlug[region]) return { region: "", town: "", category: "" };
     var ok = regionBySlug[region].towns.some(function (t) { return t.slug === town; });
-    return { region: region, town: ok ? town : "" };
+    if (!categoryLabel(cat)) cat = "";
+    return { region: region, town: ok ? town : "", category: cat };
   }
-  function hashFor(region, town) {
+  function hashFor(region, town, cat) {
     if (!region) return "";
-    return town ? "#region=" + region + "&town=" + town : "#region=" + region;
+    var h = "#region=" + region;
+    if (town) h += "&town=" + town;
+    if (cat) h += "&category=" + cat;
+    return h;
   }
-  function writeHash(region, town) {
-    var next = hashFor(region, town);
+  function writeHash(region, town, cat) {
+    var next = hashFor(region, town, cat);
     if (next === (location.hash || "")) { apply(); return; }
     if (next) { location.hash = next; return; }
     history.pushState(null, "", location.pathname + location.search);
@@ -965,7 +1044,26 @@ body > main.w{
     return h;
   }
 
-  function render(region, town) {
+  function featuredCard(item) {
+    var page = item.page || item.href || "";
+    var h = '<article class="featured">';
+    if (item.image) {
+      h += '<div class="featured-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.name) + '"';
+      if (item.imageWidth && item.imageHeight) h += ' width="' + item.imageWidth + '" height="' + item.imageHeight + '"';
+      h += ' loading="lazy" decoding="async"></div>';
+    }
+    h += '<div class="featured-body"><h3>' + escapeHtml(item.name) + "</h3>";
+    if (item.pitch || item.blurb) h += '<p class="pitch">' + escapeHtml(item.pitch || item.blurb) + "</p>";
+    h += '<ul class="meta">';
+    if (item.address) h += "<li>" + escapeHtml(item.address) + "</li>";
+    if (item.phone) h += '<li><a href="' + telHref(item.phone) + '">' + escapeHtml(item.phone) + "</a></li>";
+    h += "</ul>";
+    if (page) h += '<a class="featured-btn" href="' + escapeHtml(page) + '">See full page</a>';
+    h += "</div></article>";
+    return h;
+  }
+
+  function render(region, town, cat) {
     if (!region) {
       promptEl.hidden = false;
       emptyEl.hidden = true;
@@ -974,7 +1072,7 @@ body > main.w{
     }
     promptEl.hidden = true;
     var rows = LISTINGS.filter(function (it) {
-      return it.region === region && (!town || it.town === town);
+      return inScope(it, region, town) && (!cat || it.cat === cat);
     });
     if (!rows.length) {
       emptyEl.hidden = false;
@@ -986,9 +1084,13 @@ body > main.w{
     CATEGORIES.forEach(function (cat) {
       var group = rows.filter(function (it) { return it.cat === cat.id; });
       if (!group.length) return;
-      group.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      var featured = group.filter(function (it) { return it.featured; });
+      var plain = group.filter(function (it) { return !it.featured; });
+      plain.sort(function (a, b) { return a.name.localeCompare(b.name); });
       html += '<section class="cat" aria-label="' + escapeHtml(cat.label) + '"><h2>' + escapeHtml(cat.label) + "</h2>";
-      html += '<div class="cards">' + group.map(card).join("") + "</div></section>";
+      html += featured.map(featuredCard).join("");
+      if (plain.length) html += '<div class="cards">' + plain.map(card).join("") + "</div>";
+      html += "</section>";
     });
     resultsEl.innerHTML = html;
   }
@@ -999,8 +1101,10 @@ body > main.w{
     applying = true;
     regionPicker.setValue(s.region);
     fillTowns(s.region, s.town);
+    var town = s.region ? townPicker.value : "";
+    fillCategories(s.region, town, s.category);
     applying = false;
-    render(s.region, s.town);
+    render(s.region, town, s.region ? categoryPicker.value : "");
   }
 
   window.addEventListener("hashchange", apply);
