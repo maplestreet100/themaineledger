@@ -357,7 +357,7 @@ body > main.w{
     { id: "real-estate", label: "Real estate" },
     { id: "home-services", label: "Home services" },
     { id: "food-drink", label: "Food & drink" },
-    { id: "professional", label: "Professional services" },
+    { id: "money-legal", label: "Money & legal" },
     { id: "health", label: "Health & wellness" }
   ];
 
@@ -645,7 +645,7 @@ body > main.w{
     {
       "region": "midcoast",
       "town": "brunswick",
-      "cat": "professional",
+      "cat": "money-legal",
       "name": "Bilodeau Insurance Agency",
       "blurb": "Independent insurance agency.",
       "address": "92 Pleasant Street, Brunswick",
@@ -655,17 +655,7 @@ body > main.w{
     {
       "region": "midcoast",
       "town": "brunswick",
-      "cat": "professional",
-      "name": "Data Defined",
-      "blurb": "Managed IT and security services for businesses.",
-      "address": "9 Industrial Parkway, Suite 1, Brunswick",
-      "phone": "(207) 729-7600",
-      "site": "https://datadefined.com/"
-    },
-    {
-      "region": "midcoast",
-      "town": "brunswick",
-      "cat": "professional",
+      "cat": "money-legal",
       "name": "Management Accounting",
       "blurb": "Accounting, bookkeeping and tax preparation.",
       "address": "18 Middle Street, Suite 1, Brunswick",
@@ -675,7 +665,7 @@ body > main.w{
     {
       "region": "midcoast",
       "town": "brunswick",
-      "cat": "professional",
+      "cat": "money-legal",
       "name": "Office of Cornelia C. Viek, CPA",
       "blurb": "Tax, accounting and financial planning.",
       "address": "5 Bank Street, Brunswick",
@@ -685,17 +675,7 @@ body > main.w{
     {
       "region": "midcoast",
       "town": "brunswick",
-      "cat": "professional",
-      "name": "PATRA Company",
-      "blurb": "Branding, web, photo and video studio.",
-      "address": "14 Maine Street, Brunswick",
-      "phone": "(207) 200-5145",
-      "site": "https://www.patra.company/"
-    },
-    {
-      "region": "midcoast",
-      "town": "brunswick",
-      "cat": "professional",
+      "cat": "money-legal",
       "name": "Riley Insurance Agency",
       "blurb": "Independent insurance agency.",
       "address": "139 Maine Street, Brunswick",
@@ -709,10 +689,10 @@ body > main.w{
       "name": "Smart Wellness of Brunswick",
       "blurb": "Direct primary care and wellness services.",
       "featured": true,
-      "image": "img/smart-wellness-katie.webp",
+      "image": "img/smart-wellness-katie-drawing.webp",
       "imageAlt": "Katie Smart of Smart Wellness",
-      "imageWidth": 640,
-      "imageHeight": 800,
+      "imageWidth": 480,
+      "imageHeight": 599,
       "pitch": "Direct primary care, plus IV therapy, sauna, red light therapy and massage",
       "page": "../sponsors/smart-wellness/",
       "address": "12 Industrial Parkway, Brunswick",
@@ -969,6 +949,8 @@ body > main.w{
   function categoryHasListings(region, town, cat) {
     return LISTINGS.some(function (it) { return inScope(it, region, town) && (!cat || it.cat === cat); });
   }
+  var CATEGORY_ALIASES = { "professional": "money-legal", "professional-services": "money-legal" };
+
   function categoryLabel(cat) {
     for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === cat) return CATEGORIES[i].label;
     return "";
@@ -1012,6 +994,7 @@ body > main.w{
     var cat = (params.get("category") || "").toLowerCase();
     if (!regionBySlug[region]) return { region: "", town: "", category: "" };
     var ok = regionBySlug[region].towns.some(function (t) { return t.slug === town; });
+    if (CATEGORY_ALIASES[cat]) cat = CATEGORY_ALIASES[cat];
     if (!categoryLabel(cat)) cat = "";
     return { region: region, town: ok ? town : "", category: cat };
   }
