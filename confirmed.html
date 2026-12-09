@@ -10,12 +10,16 @@
 <meta property="og:description" content="You're subscribed to The Maine Ledger. Your town edition arrives Friday mornings.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://themaineledger.com/confirmed.html">
+<meta property="og:image" content="https://themaineledger.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Maine Ledger masthead">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://themaineledger.com/img/og-image.png">
 <meta name="theme-color" content="#f6f2e8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css">
 <style>
 *{box-sizing:border-box}
@@ -44,12 +48,15 @@ main{flex:1}
 .home a:hover{color:#151311;border-color:#151311}
 
 .site-nav{border-bottom:1px solid #151311}
-.site-nav ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;list-style:none;margin:0;padding:10px 0}
-.site-nav a{color:#3a362f;text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.site-nav ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px;list-style:none;margin:0;padding:0}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#3a362f;text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .site-nav a:hover,.site-nav a:focus-visible{color:#151311}
-.site-nav a[aria-current="page"]{color:#151311;box-shadow:inset 0 -1px 0 #151311}
-.site-foot{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-align:center;color:#3a362f}
-.site-foot a{color:#151311}
+.site-nav a[aria-current="page"]{color:#151311;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.site-foot{border-top:1px solid #151311;padding:0 0 28px;font-size:13px;text-align:center;color:#3a362f}
+.site-foot .w{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px}
+.site-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#151311}
+.site-foot span{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){.site-foot span{flex-basis:100%;justify-content:center;min-height:0;padding-top:14px}}
 
 footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-align:center;color:#3a362f}
 
@@ -87,7 +94,7 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
     <p class="home"><a href="/">Back home</a></p>
   </section>
 </main>
-<footer class="site-foot"><div class="w">© 2026 The Maine Ledger · <a href="mailto:ben@themaineledger.com">ben@themaineledger.com</a></div></footer>
+<footer class="site-foot"><div class="w"><span>© 2026 The Maine Ledger</span><a href="mailto:ben@themaineledger.com">ben@themaineledger.com</a><a href="/privacy/">Privacy</a></div></footer>
 <script>
 (function(){
   try{document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'America/New_York'})}catch(e){}
