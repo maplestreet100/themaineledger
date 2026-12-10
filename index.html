@@ -262,7 +262,6 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
           <ul class="sel-list" id="town-list" role="listbox" aria-labelledby="town-label" tabindex="-1"></ul>
         </div>
       </div>
-      <input type="hidden" name="tag" id="town-tag" value="" disabled>
       <p class="town-note" id="town-note">Choose your town. Towns without an edition yet are grayed out.</p>
       <p class="fine multitown-note">Want more than one town? Add towns anytime from the Manage subscription link at the bottom of any email.</p>
       <label class="sr" for="email">Email address</label>
@@ -505,7 +504,6 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
   };
   Picker.all = [];
 
-  var tagEl = document.getElementById("town-tag");
   var noteEl = document.getElementById("town-note");
   var form = document.getElementById("f");
   var NOTE = "Choose your town. Towns without an edition yet are grayed out.";
@@ -516,7 +514,7 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
   }
 
   var regionPicker = new Picker("region-sel", function () { fillTowns(""); });
-  var townPicker = new Picker("town-sel", function () { syncTag(); });
+  var townPicker = new Picker("town-sel", function () { syncNote(); });
   Picker.all = [regionPicker, townPicker];
 
   regionPicker.setItems(REGIONS.map(function (r) {
@@ -532,18 +530,10 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
         return { value: t.slug, label: t.name, disabled: !hasEdition(t.slug) };
       }), town, "Choose a town", false);
     }
-    syncTag();
+    syncNote();
   }
 
-  function syncTag() {
-    var town = townPicker.value;
-    if (town && hasEdition(town)) {
-      tagEl.value = "town:" + town;
-      tagEl.disabled = false;
-    } else {
-      tagEl.value = "";
-      tagEl.disabled = true;
-    }
+  function syncNote() {
     noteEl.textContent = NOTE;
     noteEl.classList.remove("is-error");
   }
