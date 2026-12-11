@@ -563,7 +563,13 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
     }
   });
 
-  fillTowns("");
+  /* Default to Midcoast, Brunswick when the page loads with no town chosen (Ben, 2026-12-11). */
+  if (!regionPicker.value && regionHasEdition("midcoast") && hasEdition("brunswick")) {
+    regionPicker.setValue("midcoast");
+    fillTowns("brunswick");
+  } else {
+    fillTowns("");
+  }
 })();
 </script>
 </body>
