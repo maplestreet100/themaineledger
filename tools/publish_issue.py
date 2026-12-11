@@ -115,6 +115,15 @@ TRACK_SRC = re.compile(
     re.I,
 )
 
+# Plausible analytics, the same block as on the live pages.
+PLAUSIBLE = """<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-BmF5kMFyoSbPKo4uy7n_S.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+"""
+
 CHROME_HEAD = """<!doctype html>
 <html lang="en">
 <head>
@@ -126,15 +135,20 @@ CHROME_HEAD = """<!doctype html>
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
+<meta property="og:image" content="https://themaineledger.com/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Maine Ledger masthead">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://themaineledger.com/img/og-image.png">
 <link rel="canonical" href="{canonical}">
 <meta name="theme-color" content="#f6f2e8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css">
-</head>
+"""
+CHROME_HEAD_END = """</head>
 <body>
 <header class="ed-mast">
   <p class="ed-kicker">Archive</p>
@@ -153,7 +167,7 @@ CHROME_HEAD = """<!doctype html>
 </nav>
 """
 
-CHROME_FOOT = """<footer class="site-foot"><div class="w">© 2026 The Maine Ledger · <a href="mailto:ben@themaineledger.com">ben@themaineledger.com</a></div></footer>
+CHROME_FOOT = """<footer class="site-foot"><div class="w"><span>© 2026 The Maine Ledger</span><a href="mailto:ben@themaineledger.com">ben@themaineledger.com</a><a href="/privacy/">Privacy</a></div></footer>
 <script>
 (function(){
   try{document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'America/New_York'})}catch(e){}
@@ -613,7 +627,7 @@ def render_index(issues: list[dict]) -> str:
         og_title="Archive · The Maine Ledger",
         description="Past issues of The Maine Ledger.",
         canonical="https://themaineledger.com/archive/",
-    )
+    ) + PLAUSIBLE + CHROME_HEAD_END
     return (
         head
         + """<main class="w">
@@ -643,7 +657,8 @@ def render_redirect(target: str, town_label: str) -> str:
         f'<link rel="canonical" href="https://themaineledger.com{html_lib.escape(target.split("#")[0], quote=True)}">\n'
         f'<meta http-equiv="refresh" content="0; url={t}">\n'
         f"<script>location.replace({js});</script>\n"
-        f'</head><body><p><a href="{t}">Latest {label} edition</a></p></body></html>\n'
+        + PLAUSIBLE
+        + f'</head><body><p><a href="{t}">Latest {label} edition</a></p></body></html>\n'
     )
 
 
@@ -687,7 +702,7 @@ def render_issue_page(
         og_title=page_title,
         description=description,
         canonical=canonical,
-    )
+    ) + PLAUSIBLE + CHROME_HEAD_END
     return (
         head
         + f"""<main class="w issue-shell">
