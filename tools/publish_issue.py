@@ -165,7 +165,7 @@ CHROME_HEAD_END = """</head>
 </nav>
 """
 
-CHROME_FOOT = """<footer class="site-foot"><div class="w"><span>© 2026 The Maine Ledger</span><a href="mailto:ben@themaineledger.com">ben@themaineledger.com</a><span>PO Box 261, Brunswick, ME 04011</span><a href="/privacy/">Privacy</a></div></footer>
+CHROME_FOOT = """<footer class="site-foot"><div class="w"><span>© 2026 The Maine Ledger</span><a href="mailto:ben@themaineledger.com">ben@themaineledger.com</a><span>PO Box 261, Brunswick, ME 04011</span></div></footer>
 <script>
 (function(){
   try{document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'America/New_York'})}catch(e){}
