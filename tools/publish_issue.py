@@ -160,8 +160,6 @@ CHROME_HEAD_END = """</head>
   <div class="w">
     <ul>
       <li><a href="/">Subscribe</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/directory/">Business Directory</a></li>
     </ul>
   </div>
 </nav>
