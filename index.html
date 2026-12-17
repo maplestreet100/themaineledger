@@ -56,14 +56,11 @@ h1{font:700 34px/1.08 'Source Serif 4',Georgia,serif;margin:0 0 10px;letter-spac
 .lab-scale{font:400 15px 'Source Serif 4',Georgia,serif;fill:#3d3a34}
 .lab-n{font:600 15px 'Source Serif 4',Georgia,serif;fill:#3d3a34}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.pin{position:absolute;transform:translate(-50%,-50%);padding:14px 18px;margin:0;border:0;background:none;font:inherit;color:inherit;z-index:3}
-.pin-name{display:block;font:400 9.5px/1.2 'Source Serif 4',Georgia,serif;font-style:normal;font-variant:normal;text-transform:none;letter-spacing:.015em;color:#55554c;white-space:nowrap;
-  paint-order:stroke fill;stroke:#f7f3ea;stroke-width:2px;stroke-linejoin:round;-webkit-text-stroke:2px #f7f3ea}
-.pin.is-on .pin-name,.pin:hover .pin-name,.pin:focus-visible .pin-name{color:#3a3a34}
-.pin:focus-visible{outline:none}
-.pin:focus-visible .pin-name{box-shadow:0 1px 0 rgba(21,19,17,.4)}
-.map-stage .pin-brunswick{left:74.84%;top:70.55%}
-.inset-stage .pin-brunswick{left:54.58%;top:31.00%}
+.pin{position:absolute;display:grid;place-items:center;pointer-events:none}
+.pin-name{font:400 clamp(12px,1.3vw,14px)/1.2 'Source Serif 4',Georgia,serif;letter-spacing:.025em;color:#1f1c18;white-space:nowrap}
+/* Keep the lettering over the broad inland part of town in both map layouts. */
+.map-stage .pin-brunswick{left:68%;top:70%;width:20%;height:3%}
+.inset-stage .pin-brunswick{left:41%;top:29%;width:40%;height:9%}
 .inset-stage{display:none;position:relative;width:100%;aspect-ratio:510 / 517.9;border:1px solid #151311;background:#e3e8e7;overflow:hidden;margin-top:10px}
 .inset-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 figcaption{font-size:13px;font-style:italic;color:#3a362f;margin-top:6px;border-bottom:1px solid #151311;padding-bottom:6px}
@@ -102,7 +99,6 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
 @media(min-width:880px){
   .front{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0}
   .front > .map-col{padding-right:26px}
-  .map-stage .pin-name{font-size:9px;letter-spacing:.015em}
 }
 @media(max-width:879px){
   .front > .sub-col{order:-1}
@@ -110,7 +106,7 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
   .me-svg .inset,.me-svg .locator-rays{display:none}
   .map-stage > .pin{display:none}
   .inset-stage{display:block}
-  .pin-name{font-size:10.5px;letter-spacing:.015em}
+  .inset-stage .pin-name{font-size:clamp(13px,3.75vw,18px)}
 }
 @media(max-width:700px){
   .nameplate{font-size:10.6vw}
