@@ -115,15 +115,6 @@ TRACK_SRC = re.compile(
     re.I,
 )
 
-# Plausible analytics, the same block as on the live pages.
-PLAUSIBLE = """<!-- Privacy-friendly analytics by Plausible -->
-<script async src="https://plausible.io/js/pa-BmF5kMFyoSbPKo4uy7n_S.js"></script>
-<script>
-  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  plausible.init()
-</script>
-"""
-
 CHROME_HEAD = """<!doctype html>
 <html lang="en">
 <head>
@@ -625,7 +616,7 @@ def render_index(issues: list[dict]) -> str:
         og_title="Archive · The Maine Ledger",
         description="Past issues of The Maine Ledger.",
         canonical="https://themaineledger.com/archive/",
-    ) + PLAUSIBLE + CHROME_HEAD_END
+    ) + CHROME_HEAD_END
     return (
         head
         + """<main class="w">
@@ -655,8 +646,7 @@ def render_redirect(target: str, town_label: str) -> str:
         f'<link rel="canonical" href="https://themaineledger.com{html_lib.escape(target.split("#")[0], quote=True)}">\n'
         f'<meta http-equiv="refresh" content="0; url={t}">\n'
         f"<script>location.replace({js});</script>\n"
-        + PLAUSIBLE
-        + f'</head><body><p><a href="{t}">Latest {label} edition</a></p></body></html>\n'
+        f'</head><body><p><a href="{t}">Latest {label} edition</a></p></body></html>\n'
     )
 
 
@@ -700,7 +690,7 @@ def render_issue_page(
         og_title=page_title,
         description=description,
         canonical=canonical,
-    ) + PLAUSIBLE + CHROME_HEAD_END
+    ) + CHROME_HEAD_END
     return (
         head
         + f"""<main class="w issue-shell">
