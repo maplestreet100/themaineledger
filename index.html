@@ -40,12 +40,13 @@ a{color:#151311}
 .edition{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 0;font:600 13px/1.2 'Source Serif 4',Georgia,serif;text-transform:uppercase;letter-spacing:.32em;color:#3a362f;padding-left:.32em}
 .edition::before,.edition::after{content:"";width:44px;height:1px;background:#151311;opacity:.6}
 
-/* Show the masthead lettering above the tagline in the original artwork. */
-.ed-inkband img{aspect-ratio:1072 / 134;object-fit:cover;object-position:50% 30%}
-main.w{width:100%;max-width:940px;flex:1 0 auto;display:grid;align-content:center}
 .front{display:grid;gap:26px;padding:22px 0 30px}
 .front > *{min-width:0}
 .col-rule{border-left:1px solid #151311;padding-left:26px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:600;border-bottom:1px solid #151311;padding-bottom:4px;margin:0 0 10px}
+h1{font:700 34px/1.08 'Source Serif 4',Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+.sub-h{font:700 30px/1.1 'Source Serif 4',Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.deck{font-style:italic;font-size:18px;color:#3a362f;margin:0 0 14px}
 
 .map-fig{margin:0}
 .map-stage{position:relative;width:100%;aspect-ratio:1000 / 1390;border:1px solid #151311;background:#efebe3;overflow:hidden}
@@ -57,8 +58,8 @@ main.w{width:100%;max-width:940px;flex:1 0 auto;display:grid;align-content:cente
 figcaption{font-size:13px;font-style:italic;color:#3a362f;margin-top:6px;border-bottom:1px solid #151311;padding-bottom:6px}
 figcaption .src{color:#6b655b}
 
-.sub-h{font:600 clamp(23px,7.15vw,28px)/1.15 'Source Serif 4',Georgia,serif;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
-.deck{font-style:italic;font-size:17px;color:#3a362f;margin:0 0 22px;text-wrap:balance}
+.sub-h{font:600 28px/1.15 'Source Serif 4',Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+.deck{font-style:italic;font-size:17px;color:#3a362f;margin:0 0 22px}
 form{display:block;margin:0}
 .emailrow{display:flex;flex-wrap:nowrap;gap:0;margin:0}
 input[type=email]{flex:1 1 0;min-width:0;width:0;padding:11px 12px;font:inherit;font-size:16px;border:1px solid #c9c2b6;border-right:0;background:#fffdf8;color:#151311;border-radius:0}
@@ -87,13 +88,11 @@ button[type=submit]:hover{background:#3a362f}
 footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-align:center;color:#3a362f}
 
 @media(min-width:880px){
-  .front{grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:0}
+  .front{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0}
   .front > .map-col{padding-right:26px}
-  .front > .sub-col{display:flex;flex-direction:column;justify-content:center}
 }
 @media(max-width:879px){
-  .front > .sub-col{order:-1;width:100%;max-width:475px;justify-self:center}
-  .map-fig{width:80%;max-width:368px;margin-inline:auto}
+  .front > .sub-col{order:-1}
   .col-rule{border-left:0;padding-left:0}
 }
 @media(max-width:700px){
@@ -101,6 +100,7 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
   .dateline{font-size:11px;letter-spacing:.06em}
   .edition{font-size:11px;letter-spacing:.26em;gap:10px}
   .edition::before,.edition::after{width:28px}
+  h1{font-size:28px}
 }
 
 /* Region and town selectors, same component and style as the directory. */
@@ -171,6 +171,7 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
 </head>
 <body>
 <header class="ed-mast">
+  <p class="ed-kicker">Every Friday</p>
   <div class="ed-inkband">
     <a href="/"><img src="img/masthead-ink.png" width="1072" height="219" alt="The Maine Ledger"></a>
   </div>
@@ -209,8 +210,9 @@ footer{border-top:1px solid #151311;padding:14px 0 36px;font-size:13px;text-alig
   </section>
 
   <section class="sub-col col-rule" id="signup" aria-labelledby="sub-h">
-    <h1 id="sub-h" class="sub-h">Brunswick in your inbox.</h1>
-    <p class="deck" id="deck">A quick look at what’s happening around town, delivered every Friday morning.</p>
+    <div class="kicker">Subscribe</div>
+    <h1 id="sub-h" class="sub-h">Brunswick, every Friday morning.</h1>
+    <p class="deck" id="deck">A quick look at what’s happening around town.</p>
 
     <form id="f" action="https://buttondown.com/api/emails/embed-subscribe/MaineLedger" method="post">
       <label class="sr" for="email">Email address</label>
